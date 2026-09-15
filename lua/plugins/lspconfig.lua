@@ -1,6 +1,6 @@
 vim.pack.add({
     { src = 'https://github.com/neovim/nvim-lspconfig',
-      version = vim.version.range('v2.7.*') }
+      version = vim.version.range('v2.11.*') }
 })
 
 -- TODO these check for executables on startup, is there a way to only
@@ -12,6 +12,7 @@ vim.lsp.enable({
     'psalm',
     'texlab',
     -- 'ccls',
+    'jdtls',
     'rust_analyzer',
     'lua_ls',
     'yamlls',
