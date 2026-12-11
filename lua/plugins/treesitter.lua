@@ -1,5 +1,7 @@
 vim.pack.add({
-    { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' }
+    { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' },
+    { src = 'https://github.com/nvim-treesitter/nvim-treesitter-context',
+      version = vim.version.range('v1.*') }
 })
 
 local filetypes = {
@@ -64,6 +66,8 @@ vim.api.nvim_create_autocmd('FileType', {
         vim.treesitter.start()
         -- Experimental indentation
         vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+
+        require('treesitter-context').enable()
     end
 })
 
